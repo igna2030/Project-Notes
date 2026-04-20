@@ -1,0 +1,46 @@
+<div class="form-overlay">
+  <div class="form-card">
+    <h2>{{ isEdit ? 'Edit Note' : 'New note' }}</h2>
+
+    <input type="text" [(ngModel)]="note.title" placeholder="Título" class="input-field" />
+    <textarea
+      [(ngModel)]="note.content"
+      placeholder="Note content..."
+      class="textarea-field"
+    ></textarea>
+
+    <div class="category-manager-section" style="margin-top: 20px">
+      <label style="font-weight: bold; display: block; margin-bottom: 10px">
+        Manage Categories
+      </label>
+
+      <div class="categories-grid">
+        <span
+          *ngFor="let cat of allCategories"
+          (click)="toggleCategory(cat)"
+          [class.selected]="isCategorySelected(cat)"
+          class="category-chip"
+        >
+          {{ cat.name }}
+        </span>
+      </div>
+
+      <div class="quick-add-category">
+        <input
+          #quickCat
+          type="text"
+          placeholder="Create new category..."
+          (keyup.enter)="addQuickCategory(quickCat.value); quickCat.value = ''"
+        />
+        <button type="button" (click)="addQuickCategory(quickCat.value); quickCat.value = ''">
+          Add
+        </button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button (click)="cancelled.emit()" class="btn-cancel">Cancel</button>
+      <button (click)="saveNote()" class="btn-save" [disabled]="!note.title">Save</button>
+    </div>
+  </div>
+</div>

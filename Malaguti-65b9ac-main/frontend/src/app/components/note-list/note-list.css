@@ -1,0 +1,322 @@
+:host {
+  display: block;
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #5d4037;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.active {
+  background: #007bff;
+  color: white;
+  border: none;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-delete {
+  color: red;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.btn-create {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  opacity: 0.8;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.notes-grid.cdk-drop-list-dragging .note-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.drag-handle {
+  cursor: move;
+  color: #ccc;
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #2c3e50;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.btn-icon:hover {
+  transform: scale(1.2);
+  color: #3498db;
+}
+
+.btn-delete:hover {
+  color: #e74c3c;
+}
+
+.cdk-drag-placeholder {
+  background: #f0f4f8;
+  border: 2px dashed #cbd5e0;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  min-height: 150px;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  opacity: 0.9;
+  cursor: grabbing;
+}
+
+.notes-grid.cdk-drop-list-dragging .note-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 2rem;
+}
+
+.view-tabs {
+  display: flex;
+  color: white;
+  border: none;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.view-tabs button {
+  border: none;
+  background: transparent;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.view-tabs button.active {
+  background: white;
+  color: #2c3e50;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-create {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-create:hover {
+  background: #34495e;
+}
+
+.cdk-drag-dragging {
+  z-index: 1000;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+  cursor: grabbing;
+}
+
+.drag-boundary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  min-height: 400px;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+
+  background-color: #5d4037;
+  border: 2px dashed black;
+}
+
+.note-card {
+  width: 280px;
+  min-height: 180px;
+  background: yellow;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.cdk-drag-placeholder {
+  background: #e2e8f0;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  opacity: 0.5;
+}
+
+.categories-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.category-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #fff9c4;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.global-category-admin {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+.admin-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-input-group input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.btn-create {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-create:hover {
+  background-color: #059669;
+}
+
+.tag-badge {
+  background: rgba(0, 0, 0, 0.07);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+
+.filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-dropdown label {
+  font-weight: 600;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.filter-dropdown select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: white;
+  color: #1e293b;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-dropdown select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.note-content p {
+  inline-size: 100%;
+  overflow-wrap: break-word; 
+  word-wrap: break-word;     
+  word-break: break-all;     
+  
+  margin: 0;
+  color: #3e2723;
+  line-height: 1.4;
+}

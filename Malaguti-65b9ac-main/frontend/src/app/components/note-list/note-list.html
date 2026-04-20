@@ -1,0 +1,61 @@
+<nav class="view-tabs">
+  <button (click)="toggleView(false)" [class.active]="!showingArchived" class="active">Active</button>
+  <button (click)="toggleView(true)" [class.active]="showingArchived" class="active">Archived</button>
+  <button (click)="openCreate()" class="active">
+    New note<fa-icon [icon]="faEdit" style="margin-right: 8px"></fa-icon> 
+  </button>
+</nav>
+<div class="filter-dropdown">
+  <label for="catFilter">Filter by:</label>
+  <select id="catFilter" (change)="onFilterChange($event)">
+    <option [value]="null">All notes</option>
+    <option *ngFor="let cat of allCategories" [value]="cat.id">
+      {{ cat.name }}
+    </option>
+  </select>
+</div>
+<div class="drag-boundary">
+  <div
+    *ngFor="let note of NotesFiltered"
+    class="note-card"
+    cdkDrag
+    cdkDragBoundary=".drag-boundary"
+    [cdkDragData]="note"
+  >
+    <div class="drag-handle" cdkDragHandle>
+      <fa-icon [icon]="fathumbtack"></fa-icon>
+    </div>
+
+    <div class="note-content">
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.content }}</p>
+
+      <div class="note-tags" *ngIf="note.categories.length">
+        <span *ngFor="let cat of note.categories" class="tag-badge"> {{ cat.name }} </span>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button (click)="openEdit(note)" class="btn-icon">
+        <fa-icon [icon]="faEdit"></fa-icon>
+      </button>
+
+      <button (click)="archiveNote(note)" class="btn-icon">
+        <fa-icon [icon]="showingArchived ? faUnarchive : faArchive"></fa-icon>
+      </button>
+
+      <button (click)="deleteNote(note.id)" class="btn-icon btn-delete">
+        <fa-icon [icon]="faDelete"></fa-icon>
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-note-form
+  *ngIf="showForm"
+  [note]="selectedNote"
+  [isEdit]="isEditing"
+  (saved)="onSaved()"
+  (cancelled)="showForm = false"
+>
+</app-note-form>
